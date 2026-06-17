@@ -1,0 +1,116 @@
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0 4rem;
+  gap: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* teal line at the bottom of the hero */
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--teal), transparent);
+}
+
+.name {
+  font-family: var(--display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1;
+  color: #fff;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.name span { color: var(--teal); }
+
+.role {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--purple);
+  letter-spacing: 0.05em;
+  margin-bottom: 1.25rem;
+}
+
+.bio {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 420px;
+  margin-bottom: 1.75rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.tag {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  padding: 4px 10px;
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+/* active tags glow teal */
+.tagActive {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: rgba(0, 229, 195, 0.06);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.btns {
+  display: flex;
+  gap: 1rem;
+}
+
+/* 3D canvas wrapper */
+.canvasWrap {
+  position: relative;
+  width: 100%;
+  height: 650px;
+}
+
+.canvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+
+/* the HUD text at the bottom of the canvas */
+.hud {
+  position: absolute;
+  bottom: 12px; left: 12px; right: 12px;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--teal);
+  display: flex;
+  justify-content: space-between;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+    padding-top: 70px;
+  }
+  .canvasWrap { height: 500px; }
+}

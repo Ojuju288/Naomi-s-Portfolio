@@ -1,0 +1,56 @@
+.section {
+  padding: 5rem 4rem;
+  background: var(--bg2);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: var(--teal); }
+
+.icon {
+  width: 40px; height: 40px;
+  border-radius: 8px;
+  background: rgba(0, 229, 195, 0.1);
+  border: 1px solid rgba(0, 229, 195, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.school {
+  font-family: var(--display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.25rem;
+}
+
+.degree {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.year {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--teal);
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .section { padding: 3rem 1.5rem; }
+}

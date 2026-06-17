@@ -1,0 +1,79 @@
+.section {
+  padding: 5rem 4rem;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.robotWrap {
+  width: 100%;
+  height: 350px;
+  position: relative;
+}
+
+.robotCanvas {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.desc {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--purple);
+  line-height: 1.7;
+  letter-spacing: 0.05em;
+}
+
+.links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.contactDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+}
+
+.contactItem {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.contactLabel {
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+.available {
+  color: #00e5c3;
+}
+
+@media (max-width: 768px) {
+  .section { padding: 3rem 1.5rem; }
+  .wrap { grid-template-columns: 1fr; }
+  .robotWrap { height: 280px; }
+}
