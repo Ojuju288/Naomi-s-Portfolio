@@ -7,11 +7,11 @@ export const projects = [
     link: 'https://github.com/Ojuju288/KRYPT',
   },
   {
-    name: 'ROYALHOMES',
-    desc: 'Real estate web application with modern UI and property listing features.',
-    tags: ['React', 'JavaScript', 'CSS'],
+    name: 'EARTHIE',
+    desc: 'Earthie is a real time chat app with a space theme messages sync instantly between users, powered by WebSockets.',
+    tags: ['Node.js', 'WebSockets', 'Express.js'],
     color: '#a78bfa',
-    link: 'https://github.com/Ojuju288/Royalhomes',
+    link: 'https://earthie.onrender.com/',
   },
   {
     name: 'RAYNE DESIGNS',
@@ -28,9 +28,9 @@ export const projects = [
     link: 'https://github.com/Ojuju288/Naomi-s-weather-web-app',
   },
   {
-    name: 'DRAWDB',
-    desc: 'Database diagram editor — contributed to open source features and bug fixes.',
-    tags: ['React', 'Open Source'],
+    name: 'EXHIBIT',
+    desc: 'Exhibit is a portfolio and career platform for designers think a mix of Dribbble/Behance and a job board, aimed at people who want to show their work and find opportunities.',
+    tags: ['AuthContext', 'Node.js', 'React'],
     color: '#00e5c3',
     link: 'https://github.com/Ojuju288/drawdb',
   },
@@ -48,16 +48,15 @@ export const skills = [
   { name: 'REACT',                    level: 'LVL. 9',   pct: 90  },
   { name: 'JAVASCRIPT',               level: 'LVL. MAX', pct: 100 },
   { name: 'TYPESCRIPT',               level: 'LVL. 8',   pct: 85  },
-  { name: 'RESPONSIVE DESIGN',        level: 'LVL. 7',   pct: 70  },
-  { name: 'PERFORMANCE OPTIMIZATION', level: 'LVL. 8',   pct: 80  },
+  { name: 'NODE.JS',                  level: 'LVL. 7',   pct: 70  },
+  { name: 'EXPRESS.JS', level: 'LVL. 8',   pct: 80  },
   { name: 'VITE / NPM / GITHUB',      level: 'LVL. 5',   pct: 50  },
-  { name: 'REACT TESTING LIBRARY',    level: 'LVL. 6',   pct: 60  },
-  { name: 'UI/UX DESIGN',             level: 'LVL. 7',   pct: 75  },
+  { name: 'WEBSOCKETS',    level: 'LVL. 6',   pct: 60  },
 ]
 
 export const experience = [
   {
-    role: 'Mid-Level Front-End Web Developer',
+    role: 'Full Stack Web Developer',
     company: 'Freelance — OnlyDust',
     period: '2024 — PRESENT',
     color: '#00e5c3',

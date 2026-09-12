@@ -1,12 +1,30 @@
-import React from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import { useAvatarScene } from '../hooks/useAvatarScene.js'
 import styles from './Hero.module.css'
 
-const tags = ['JavaScript', 'TypeScript', 'React', 'Three.js', 'Vite', 'UI/UX']
+const tags = ['JavaScript', 'TypeScript', 'Three.js', 'Node.js', 'Express.js']
 const activeTags = new Set(['JavaScript', 'TypeScript', 'React'])
+
+const DEMO_LINKS = [
+  { label: 'KRYPT — Streetwear Store', url: 'https://krypt-7nvltrkgv-ojuju288s-projects.vercel.app/' },
+  { label: 'Earthie — Realtime Chat', url: 'https://earthie.onrender.com/' },
+  { label: 'Exhibit — Design Platform', url: 'https://exhibit-iota.vercel.app/' },
+]
 
 export default function Hero() {
   const canvasRef = useAvatarScene()
+  const [demoOpen, setDemoOpen] = useState(false)
+  const demoWrapRef = useRef(null)
+
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (demoWrapRef.current && !demoWrapRef.current.contains(e.target)) {
+        setDemoOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
 
   return (
     <section id="hero" className={styles.hero}>
@@ -18,11 +36,11 @@ export default function Hero() {
           NAOMI<br /><span>RAYMOND</span>
         </h1>
 
-        <p className={styles.role}>[ MID-LEVEL FRONT-END DEVELOPER ]</p>
+        <p className={styles.role}>[ FULL STACK WEB DEVELOPER ]</p>
 
         <p className={styles.bio}>
           Years of experience crafting modern, responsive, and user-centered
-          digital experiences. Specializing in React, TypeScript, and
+          digital experiences. Specializing in React, TypeScript, Node.js and
           interactive 3D web tech.
         </p>
 
@@ -44,12 +62,31 @@ export default function Hero() {
           >
             INITIATE_DOWNLOAD
           </button>
-          <button
-            className="btn-ghost"
-            onClick={() => window.open('https://github.com/Ojuju288', '_blank')}
-          >
-            VIEW GITHUB
-          </button>
+
+          <div className={styles.demoWrap} ref={demoWrapRef}>
+            <button
+              className="btn-ghost"
+              onClick={() => setDemoOpen((v) => !v)}
+            >
+              VIEW DEMO
+            </button>
+
+            {demoOpen && (
+              <div className={styles.demoDropdown}>
+                {DEMO_LINKS.map((link) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.demoLink}
+                  >
+                    {link.label} ↗
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
